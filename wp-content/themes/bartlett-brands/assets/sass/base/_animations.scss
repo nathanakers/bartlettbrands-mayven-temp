@@ -1,0 +1,175 @@
+$easeInOutSine: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+$easeAppearIn: cubic-bezier(.37,.01,0,.98);
+$animation-speed1: 1.15s;
+$animation-speed2: 1.10s;
+
+$animation-speed1-mobile: 0.85s;
+$animation-speed2-mobile: 0.8s;
+
+[data-appear-block] {
+    > * {
+      will-change: opacity, transform;
+      backface-visibility: hidden;
+      opacity: 0;
+      transition: opacity $animation-speed1 $easeInOutSine, transform $animation-speed2 $easeInOutSine;
+      transform: translateY(50px);
+      @include media('<tablet') {
+        transition: opacity $animation-speed1-mobile $easeInOutSine, transform $animation-speed2-mobile $easeInOutSine;
+        transform: translateY(25px);
+      }
+    }
+    &.is-appeared {
+      > * {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    &[data-appear-block="zoom-in"] {
+      > * {
+        transform: scale(0.8);
+        transition: opacity $animation-speed1 $easeInOutSine, transform $animation-speed2 $easeInOutSine;
+      }
+      &.is-appeared {
+        > * {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    }
+    &[data-appear-block="from-left"] {
+      > * {
+        transform: translateX(-50px);
+        @include media('<tablet') {
+          transform: translateX(-25px);
+        }
+      }
+      &.is-appeared {
+        > * {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    }
+    &[data-appear-block="from-right"] {
+      > * {
+        transform: translateX(50px);
+        @include media('<tablet') {
+          transform: translateX(25px);
+        }
+      }
+      &.is-appeared {
+        > * {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    }
+    &[data-appear-block="fade-in"] {
+      > * {
+        transform: none;
+      }
+      &.is-appeared {
+        > * {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    }
+}
+
+[data-appear-text] {
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity $animation-speed1 $easeInOutSine, transform $animation-speed2 $easeInOutSine;
+    @include media('<tablet') {
+      transform: translateY(25px);
+      transition: opacity $animation-speed1-mobile $easeInOutSine, transform $animation-speed2-mobile $easeInOutSine;
+    }
+
+    &.is-appeared {
+      opacity: 1;
+      transform: none;
+    }
+
+    &[data-appear-text="zoom-in"] {
+      transform: scale(0.8);
+      transition: transform 1s $easeInOutSine 0.5s;
+      &.is-appeared {
+        transform: none;
+      }
+    }
+
+    &[data-appear-text="from-right"] {
+      transform: translateY(50px);
+      @include media('<tablet') {
+        transform: translateY(25px);
+      }
+      &.is-appeared {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    &[data-appear-text="from-left"] {
+      transform: translateX(-50px);
+      @include media('<tablet') {
+        transform: translateX(-25px);
+      }
+
+      &.is-appeared {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    &[data-appear-text="fade-in"] {
+      transform: none;
+
+      &.is-appeared {
+        opacity: 1;
+        transform: none;
+      }
+    }
+}
+
+[data-appear-group] {
+    [data-appear-group-item] {
+      will-change: opacity, transform;
+      backface-visibility: hidden;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity $animation-speed1 $easeInOutSine, transform $animation-speed2 $easeInOutSine;
+      @include media('<tablet') {
+        transform: translateY(25px);
+        transition: opacity $animation-speed1-mobile $easeInOutSine, transform $animation-speed2-mobile $easeInOutSine;
+      }
+    }
+    &.is-appeared {
+      [data-appear-group-item] {
+        opacity: 1;
+        transform: none;
+      }
+    }
+}
+
+[data-appear-hero] {
+    [data-appear-hero-item] {
+      will-change: opacity, transform;
+      backface-visibility: hidden;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity $animation-speed1 $easeInOutSine, transform $animation-speed2 $easeInOutSine;
+      @include media('<tablet') {
+        transform: translateY(25px);
+        transition: opacity $animation-speed1-mobile $easeInOutSine, transform $animation-speed2-mobile $easeInOutSine;
+      }
+    }
+    &.is-appeared {
+      [data-appear-hero-item] {
+        opacity: 1;
+        transform: none;
+      }
+    }
+}

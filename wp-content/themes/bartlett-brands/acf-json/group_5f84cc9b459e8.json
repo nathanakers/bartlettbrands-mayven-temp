@@ -1,0 +1,39 @@
+{
+    "key": "group_5f84cc9b459e8",
+    "title": "Favorite Projects",
+    "fields": [
+        {
+            "key": "field_5f84d241c12ac",
+            "label": "Link To All Projects",
+            "name": "link_to_all_projects",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acf-options-favorite-projects"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1614774556
+}

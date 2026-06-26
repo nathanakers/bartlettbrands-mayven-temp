@@ -1,0 +1,36 @@
+name: Deploy to WP Engine
+on:
+  push:
+    branches:
+      - master
+      - staging
+jobs:
+  build:
+    environment: ${{ github.ref_name == 'master' && 'production' || 'staging' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '14'
+      - name: Build theme assets
+        working-directory: wp-content/themes/bartlett-brands
+        run: |
+          npm install
+          npm run production
+
+      - name: Deploy to Production
+        if: github.ref == 'refs/heads/master'
+        uses: wpengine/github-action-wpe-site-deploy@v3
+        with:
+          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
+          WPE_ENV: bartlettbrands
+          FLAGS: -azvr --inplace --exclude=".*" --exclude-from=.deployignore
+
+      - name: Deploy to Staging
+        if: github.ref == 'refs/heads/staging'
+        uses: wpengine/github-action-wpe-site-deploy@v3
+        with:
+          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
+          WPE_ENV: bartlettbrstg
+          FLAGS: -azvr --inplace --exclude=".*" --exclude-from=.deployignore

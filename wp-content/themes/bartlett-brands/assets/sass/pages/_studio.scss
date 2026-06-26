@@ -1,0 +1,397 @@
+// ---------------------------------------------------------===
+// Studio page styles
+// ---------------------------------------------------------===
+
+.studio {
+    //padding-top: 61px;
+    @extend %textcenter;
+
+    @include media('<tablet') {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    h1 {
+        margin: 0 60px 110px;
+
+        @include media('<tablet') {
+            margin: 0 5% 77px;
+        }
+
+        @include media('<sm-phone') {
+           font-size: 38px;
+        }
+    }
+
+    h2 {
+        max-width: 1060px;
+        margin: -10px auto 66px;
+
+        @include media('<tablet') {
+            margin: 0 auto 51px;
+        }
+    }
+
+    ul {
+        @extend %listreset;
+    }
+
+    .subtitle {
+        font: normal 24px/1.4 $maison-neue-extended;
+        text-transform: uppercase;
+        display: block;
+        letter-spacing: 0.18em;
+        margin-bottom: 47px;
+
+        @include media('<tablet') {
+            font-size: 18px;
+            margin-bottom: 27px;
+        }
+    }
+
+    &-expertise {
+        margin-bottom: 253px;
+
+        @include media('<tablet') {
+            margin-bottom: 216px;
+        }
+
+        ul {
+            font: 300 54px/1.3 $cambon;
+
+            @include media('<tablet') {
+                font-size: 28px;
+            }
+        }
+    }
+
+    &-clients {
+        margin-bottom: 223px;
+
+        .col-3 {
+            column-count: 3;
+
+            @include media('<tablet') {
+                column-count: 2;
+            }
+
+            > li {
+                -webkit-column-break-inside: avoid;
+                page-break-inside: avoid;
+                break-inside: avoid-column;
+                display: block;
+                padding-bottom: 5px;
+            }
+        }
+    }
+
+    &-people {
+        margin-bottom: 207px;
+
+        @include media('<tablet') {
+            margin-bottom: 137px;
+        }
+
+        h2 {
+            margin-bottom: 47px;
+        }
+
+        .list {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -33px;
+            justify-content: center;
+            text-align: left;
+
+            @include media('<desktop') {
+                margin: 0 -20px;
+            }
+
+            > li {
+                width: 33.33%;
+                padding: 0 33px;
+                margin-bottom: 72px;
+
+                @include media('<desktop') {
+                    padding: 0 20px;
+                }
+
+                @include media('<tablet') {
+                    width: 50%;
+                    margin-bottom: 41px;
+                }
+
+                @include media('<phone') {
+                    width: 100%;
+                }
+            }
+
+            img {
+                width: 100%;
+                margin-bottom: 14px;
+                border-radius: 15px;
+            }
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .name,
+        .title {
+            display: block;
+            font-size: 20px;
+            @include media('<desktop') {
+                font-size: 14px;
+            }
+        }
+
+        .name {
+            font-weight: 600;
+        }
+    }
+
+    &-awards {
+        margin-bottom: 167px;
+
+        @include media('<tablet') {
+            margin-bottom: 115px;
+        }
+
+        .list {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -30px;
+            padding: 13px 8% 0;
+
+            @include media('<tablet') {
+                padding: 11px 0 0;
+            }
+
+            > li {
+                width: 50%;
+                padding: 0 30px;
+                margin-bottom: 38px;
+
+                @include media('<tablet') {
+                    margin-bottom: 20px;
+                }
+
+                @include media('<375px') {
+                    width: 100%;
+                }
+            }
+
+            .title,
+            .org {
+                display: block;
+                margin-bottom: 2px;
+
+                @include media('<tablet') {
+                    margin-bottom: 6px;
+                }
+            }
+
+            .org {
+                font-size: 15px;
+
+                @include media('<tablet') {
+                    font-size: 13px;
+                }
+            }
+        }
+    }
+    .jobs {
+        padding: 0;
+        margin-bottom: 186px;
+        .subtitle {
+            margin-bottom: 36px;
+        }
+    }
+    .jobs-title{
+        color: #000;
+        text-align: center;
+        font-family: $maison-neue;
+        font-size: 25px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 35px;
+        text-decoration-line: underline;
+        text-transform: capitalize;
+    }
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba($black, 0.08);
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    @include animate(opacity visibility);
+
+    &-active {
+        overflow: hidden;
+    }
+
+    &.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 20px;
+
+
+        @include media('<tablet') {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        &:after {
+            content: '';
+            @include media('>desktop') {
+                min-height: calc(100vh - 60px);
+            }
+        }
+    }
+
+    &-box {
+        background: #F3F8FD;
+        border: 2px solid $black;
+        max-width: 1039px;
+        width: 100%;
+        margin: auto;
+        padding: 65px 105px 46px;
+        text-align: left;
+        position: relative;
+
+        @include media('<desktop') {
+            padding: 60px 50px 43px;
+        }
+
+        @include media('<tablet') {
+            padding: 54px 48px;
+        }
+
+        .close {
+            position: absolute;
+            right: 10px;
+            top: 9px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            img {
+                height: 20px;
+                border-radius: 15px;
+            }
+
+            &.close-bottom {
+                display: none;
+                top: unset;
+
+                @include media('<=desktop') {
+                    display: flex;
+                    bottom: 5px;
+                }
+            }
+
+            @include media('<tablet') {
+                right: 5px;
+                top: 5px;
+            }
+        }
+
+        .head {
+            display: flex;
+            margin-bottom: 42px;
+
+            .left {
+                flex: 1;
+            }
+
+            .links {
+                @extend %listreset;
+                text-align: right;
+                font-size: 21px;
+                margin-left: 10px;
+                min-width: 120px;
+
+                @include media('<tablet') {
+                    font-size: 16px;
+                    margin-top: 4px;
+                }
+
+                @include media('<phone') {
+                    text-align: left;
+                    margin: 22px 0;
+                }
+            }
+
+            .name,
+            .title {
+                display: block;
+            }
+
+            .name {
+                font-weight: 700;
+            }
+
+            @include media('<phone') {
+                flex-direction: column;
+                margin: 0;
+            }
+        }
+
+        p {
+            margin-bottom: 35px;
+
+            @include media('<tablet') {
+                margin-bottom: 26px;
+            }
+        }
+
+        .links, p {
+            a {
+                text-decoration: underline;
+
+                &:visited {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+    }
+}
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+    /* IE10+ CSS styles go here */
+    .modal-box {
+        margin:0;
+    }
+}
+
+@media not all and (pointer: coarse) {
+    .links, p{
+        a {
+            &:hover {
+                text-decoration: none;
+            }
+            &:visited {
+                text-decoration: underline;
+            }
+        }
+    }
+}

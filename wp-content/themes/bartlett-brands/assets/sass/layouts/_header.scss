@@ -1,0 +1,368 @@
+// ---------------------------------------------------------===
+// Header styles
+// ---------------------------------------------------------===
+
+.header-sticky #header {
+    padding: 52px 0;
+}
+
+#header {
+    @include animate(background padding);
+    padding: 90px 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    width: 100%;
+    z-index: 9999;
+
+    @include media('<=desktop') {
+        padding: 0;
+        min-height: 100px;
+    }
+
+    .logo-img {
+        display: none;
+    }
+
+    .header-transparent & {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        background: none;
+
+        @include media('>=widescreen') {
+            padding: 44px 0;
+        }
+
+        .logo {
+            @include animate(top);
+
+            @include media('>=widescreen') {
+                top: 44px;
+            }
+
+            .logo-img {
+                visibility: hidden;
+                opacity: 0;
+                transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            }
+        }
+    }
+
+    .header-transparent.header-sticky & {
+
+        @include media('>=widescreen') {
+            padding: 44px 0;
+        }
+
+        .logo {
+
+            @include media('>=widescreen') {
+                top: 44px;
+            }
+        }
+    }
+
+    .logo {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -25%);
+        z-index: 9999;
+
+        @include media('<=desktop') {
+            top: 30px;
+        }
+
+        @include media('<=desktop', '>tablet') {
+            top: 35px;
+            width: 200px;
+        }
+
+        @include media('<tablet') {
+            width: 152px;
+        }
+
+        a {
+            display: block;
+        }
+
+        .logo-img {
+            @include animate(all);
+            width: 261px;
+            height: 249px;
+            margin: 0 auto;
+
+            @include media('<=desktop') {
+                display: none;
+            }
+        }
+
+        .logo-txt {
+            @include animate(margin);
+
+            @include media('<=desktop') {
+                margin-top: 0;
+                transition: all 0.3s ease-in-out;
+            }
+        }
+    }
+
+    .header-sticky & {
+        position: fixed;
+        transform: translate3d(0,0,0);
+
+        @include media('>desktop') {
+            .logo {
+                .logo-img,
+                .logo-txt {
+                    visibility: visible;
+                    opacity: 1;
+                }
+            }
+
+            .nav-wrap {
+                @include animate(opacity visibility);
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            #nav ul {
+                padding-top: 0;
+            }
+        }
+
+        @include media('<=desktop') {
+            .logo {
+                @include animate(opacity visibility);
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            .nav-opener {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+    }
+
+    .header-sticky.header-visible & {
+        @include media('>desktop') {
+            .nav-wrap {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        @include media('<=desktop') {
+            .logo {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    }
+
+    .no-bg.header-sticky.header-visible & {
+        background: none;
+    }
+}
+
+.nav-wrap {
+
+    @include media('<=desktop') {
+        @include animate(opacity visibility);
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 9998;
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        //padding: 112px 20px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background:$light-blue;
+
+        &:before {
+
+            @include media('<=desktop') {
+                @include animate(opacity visibility);
+                content: "";
+                position: fixed;
+                right: 0;
+                left: 0;
+                top: 0;
+                height: 120px;
+                z-index: 9997;
+                pointer-events: none;
+            }
+        }
+    }
+
+    .nav-active & {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+#nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    @include media('<=desktop') {
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        //gap: 12px;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        flex-wrap: nowrap;
+    }
+
+    ul {
+        @include animate(padding);
+        @extend %listreset;
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -47px;
+        font-size: 18px;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        font: 18px/1.4 $maison-neue-extended;
+        max-width: calc(55% - 105px);
+
+        @include media('<=desktop') {
+            padding-top: 0;
+            display: block;
+            text-align: center;
+            font: 46px/1.25 $cambon;
+            text-transform: none;
+            max-width: none;
+        }
+
+        + ul {
+
+            @include media('<=desktop') {
+                margin-top: 24px;
+            }
+        }
+
+        li {
+            padding: 0 47px;
+
+            @include media('<=desktop') {
+                padding: 0 25px;
+            }
+
+            + li {
+
+                @include media('<=desktop') {
+                    margin-top: 24px;
+                }
+            }
+        }
+
+        a {
+            color: $black;
+            text-decoration: none;
+
+            @media not all and (pointer: coarse) {
+                &:hover {
+                    border-bottom: 2px solid $black;
+                }
+            }
+        }
+    }
+}
+
+.nav-opener {
+    @include animate(border-color);
+    position: absolute;
+    right: 23px;
+    top: 29px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid $black;
+    z-index: 9999;
+
+    .lines {
+        position: absolute;
+        top: 7px;
+        left: 6px;
+        height: 10px;
+        width: 14px;
+
+        span {
+            @include animate(opacity visibility);
+            display: block;
+            border-top: 2px solid $black;
+            margin-bottom: 3px;
+        }
+
+    }
+
+    @include media('>desktop') {
+        display: none;
+    }
+
+    .nav-active & {
+        .lines span{
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        &:before,
+        &:after {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    &:before,
+    &:after {
+        content: "";
+        @include box-align(vhc);
+        @include animate(opacity visibility);
+        width: 2px;
+        height: 15px;
+        background: $black;
+        transform: translate(-50%, -50%) rotate(45deg);
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    &:after {
+        transform: translate(-50%, -50%) rotate(-45deg);
+    }
+}
+
+// Update mobile styles for header
+#header {
+    @include media('<=desktop') {
+        .logo {
+            @include animate(opacity visibility);
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+
+            .nav-active & {
+                display: none;
+            }
+        }
+    }
+}
+
+// Show logo when scrolling up on mobile
+.header-sticky.header-visible #header {
+    @include media('<=desktop') {
+        .logo {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}

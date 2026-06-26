@@ -1,0 +1,143 @@
+// ---------------------------------------------------------===
+// Resources page styles
+// ---------------------------------------------------------===
+
+.resources {
+    padding-top: 26px;
+    padding-bottom: 128px;
+
+    @include media('<tablet') {
+        padding: 100px 27px 85px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 145px;
+
+        @include media('<desktop') {
+            margin-bottom: 77px;
+        }
+    }
+
+    .two-col {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -20px;
+
+        @include media('>=widescreen') {
+            margin: 0 -61px;
+        }
+
+        .col {
+            width: 100%;
+            padding: 0 20px;
+
+            @include media('>=desktop') {
+                width: 50%;
+            }
+
+            @include media('>=widescreen') {
+                padding: 0 61px;
+            }
+        }
+    }
+
+    .box {
+        border: 2px solid $black;
+        margin-bottom: 61px;
+        position: relative;
+
+        .body {
+            padding: 33px 46px 42px;
+            text-align: center;
+
+            @include media('<tablet') {
+                padding: 20px 32px 23px;
+            }
+        }
+
+        .title {
+            display: block;
+            margin-bottom: 18px;
+
+            @include media('<tablet') {
+                margin-bottom: 12px;
+            }
+        }
+
+        p { margin-bottom: 0; }
+
+        .foot {
+            display: flex;
+            height: 84px;
+
+            @include media('<tablet') {
+                height: 52px;
+            }
+
+            .btn {
+                width: 100%;
+
+                border-width: 2px 0 0;
+
+                @include media('>=tablet') {
+                    padding-top: 24px;
+                }
+
+                &.cta {
+                    border-radius: 1000px;
+                }
+            }
+
+            input[type="email"] {
+                background: none;
+                border-width: 2px 0 0;
+                width: 100%;
+                flex: 1;
+                padding: 12px 27px 9px;
+
+                &.error {
+                    background-color:   rgb(255,0,0,.5);
+                }
+
+                @include media('>=tablet') {
+                    padding: 18px 46px;
+                }
+
+                ~ .btn {
+                    width: 117px;
+                    border-width: 2px 0 0 2px;
+                    padding: 24px 28px 21px 26px;
+
+                    @include media('<tablet') {
+                        padding: 14px 28px 11px 26px;
+                    }
+
+                    @include media('>=tablet') {
+                        width: 187px;
+                    }
+                }
+            }
+        }
+    }
+
+    .circle-info {
+        border-radius: 50%;
+        background: $light-blue;
+        padding: 40px;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        text-transform: uppercase;
+        border: 2px solid $black;
+        z-index: 2;
+        font: 500 18px/1.4 $maison-neue-extended;
+        @include size(350px);
+        @include box-align(vhc);
+
+        @include media('<tablet') {
+            font-size: 15px;
+            @include size(254px);
+        }
+    }
+}

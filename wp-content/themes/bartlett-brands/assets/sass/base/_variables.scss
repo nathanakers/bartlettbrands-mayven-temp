@@ -1,0 +1,73 @@
+// ---------------------------------------------------------===
+// Variables
+// ---------------------------------------------------------===
+
+// Colors
+$gray: #e5e5e5;
+$black: #000;
+$white: #fff;
+$light-blue: #f3f8fd;
+
+$helvetica: 'Helvetica Neue', 'Arial', 'Helvetica', sans-serif;
+$base-font-sans-serif: $helvetica;
+$base-font-serif: 'Times New Roman', 'Times', 'Baskerville', 'Georgia', serif;
+$maison-neue: 'maison-neue', $base-font-sans-serif;
+$maison-neue-extended: 'maison-neue-extended', $base-font-sans-serif;
+$cambon: 'cambonlight', $base-font-sans-serif;
+
+// Path
+$font-path: "../../fonts";
+$image-path: "../../images";
+
+
+// Body
+$base-text-color: $black !default;
+$base-background-color: $light-blue !default;
+$font-size-base: 25px !default;
+$line-height-base: 1.4 !default;
+$base-font-family: $maison-neue !default;
+
+$vertical-rhythm: ($line-height-base * 1em);
+
+$base-min-width: 320px;
+
+// Liks
+$base-link-color: $light-blue;
+
+// Buttons
+$btn-color: $white !default;
+$btn-background: $black !default;
+$btn-padding: 0.4em 0.7em !default;
+$btn-font-size: inherit !default;
+
+// Forms
+$form-element-padding: $btn-padding !default;
+$form-element-border-color: $black !default;
+$form-element-focus-border-color: $black !default;
+$form-border-radius: 0 !default;
+$placeholder-color: rgba($black,.6) !default;
+
+// Headers
+$h1-font-size: 78px !default;
+$h2-font-size: 54px !default;
+$h3-font-size: 48px !default;
+$h4-font-size: 34px !default;
+$h5-font-size: 28px !default;
+$h6-font-size: 20px !default;
+
+$headings-font-family: $cambon !default;
+$headings-color: inherit !default;
+
+
+$animation-speed: 0.3s;
+
+// nice select
+$niceSelect: false;
+$niceCheckRadio: false;
+
+// grid
+$usegrid: false;
+$gutter-width: 30px;  // gutter for desktop greater than 768
+$gutter-width-mobile: 30px;  // gutter for mobiles
+$container-width: 1280px;
+$grid-count: 12;

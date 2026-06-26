@@ -1,0 +1,64 @@
+$breakpoints: (
+    'xs-phone': 320px,
+    'phone': 480px,
+    'sm-phone': 640px,
+    'tablet': 768px,
+    'desktop': 1024px,
+    'widescreen': 1280px,
+    'widerscreen': 1302px,
+);
+
+// keywords
+$media-expressions: (
+    'screen': 'screen',
+    'print': 'print',
+    'handheld': 'handheld',
+    'landscape': '(orientation: landscape)',
+    'portrait': '(orientation: portrait)',
+    'retina2x': '(-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi)',
+    'retina3x': '(-webkit-min-device-pixel-ratio: 2.5), (min-resolution: 240dpi)'
+);
+
+// ligatured operators ≥ ≤
+
+
+@import 'vendors/include-media';
+@import 'vendors/normalize';
+
+@import 'base/variables';
+@import 'base/functions';
+@import 'base/mixins';
+@import 'base/helpers';
+@import 'base/reset';
+@import 'base/typography';
+@import 'base/forms';
+@import 'base/animations';
+
+@import 'vendors/grid';
+@import 'vendors/fonts';
+@import 'vendors/parallax';
+
+@import '~slick-carousel/slick/slick.scss';
+
+@import 'layouts/header';
+@import 'layouts/common';
+@import 'layouts/footer';
+
+@import 'pages/home';
+@import 'pages/individual';
+@import 'pages/studio';
+@import 'pages/events';
+@import 'pages/resources';
+@import 'pages/jobs';
+@import 'pages/news';
+@import 'pages/single';
+
+video::-webkit-media-controls-panel {
+   background-color: transparent !important;
+   box-shadow: none !important;
+   background-image: linear-gradient(transparent, transparent) !important;
+}
+
+.blocks .wp-block-columns .wp-block-image img {
+  border-radius: 0;
+}

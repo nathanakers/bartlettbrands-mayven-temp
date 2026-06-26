@@ -1,0 +1,14 @@
+// ---------------------------------------------------------===
+// Font Face
+// ---------------------------------------------------------===
+
+// Maison Neue
+@include font-face("Maison Neue Book", "maison-neue", ("#{$font-path}/maison-neue/maisonneue-book-webfont"), normal, normal );
+@include font-face("Maison Neue Bold", "maison-neue", ("#{$font-path}/maison-neue/maisonneue-bold-webfont"), 700, normal );
+
+// Maison Neue Extended
+@include font-face("Maison Neue Extended Demi", "maison-neue-extended", ("#{$font-path}/maison-neue-extended/maisonneueextended-demi-webfont"), normal, normal );
+@include font-face("Maison Neue Extended Bold", "maison-neue-extended", ("#{$font-path}/maison-neue-extended/maisonneueextended-bold-webfont"), 700, normal, 5sv48p );
+
+// Cambon
+@include font-face("Cambon Light", "cambonlight", ("#{$font-path}/cambon/cambon-light-webfont"), normal, normal, 5sv48p );

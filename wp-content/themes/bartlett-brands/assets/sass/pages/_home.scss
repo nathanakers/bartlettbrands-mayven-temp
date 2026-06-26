@@ -1,0 +1,614 @@
+// ---------------------------------------------------------===
+// Individual Page styles
+// ---------------------------------------------------------===
+
+.hero {
+    padding-top: 228px;
+    text-align: center;
+    margin-bottom: 178px;
+    position: relative;
+
+    @include media('<=desktop') {
+        padding: 0;
+        margin-bottom: 100px;
+    }
+
+    @include media('<1024px') {
+        margin-bottom: 33px;
+    }
+
+    .hero-slider {
+        width: 1058px;
+        height: 60vh;
+        margin: 0 auto;
+
+        @include media('>3000px') {
+            width: 1440px;
+        }
+
+        @include media('<=desktop') {
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            margin: 0;
+        }
+
+        @include media('<1024px') {
+            height: 100vh;
+        }
+    }
+
+    .slider {
+        margin-bottom: 192px;
+        height: 100%;
+
+        @include media('<=desktop') {
+            margin-bottom: 0;
+        }
+
+        @include media('<1024px') {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            margin-bottom: 0;
+        }
+
+        .slick-list,
+        .slick-track,
+        .slick-slide,
+        .slick-slide > div,
+        .slide {
+
+            height: 100%;
+
+            @include media('<=desktop') {
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+
+            img {
+
+                border-radius: 15px;
+                @include media('<=desktop') {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 0;
+                }
+            }
+        }
+
+        .slide {
+            max-height: 642px;
+            height: 60vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1086px;
+
+            @include media('<=desktop') {
+                width: 100%;
+                height: 100%;
+                max-height: 100%;
+            }
+        }
+
+        img {
+            width: 100%;
+            height: 60vh;
+            object-fit: cover;
+        }
+
+        .slick-arrow {
+            display: none !important;
+        }
+    }
+
+    .scroll-down {
+        position: absolute;
+        bottom: 17px;
+        left: 0;
+        right: 0;
+        z-index: 2;
+
+        @include media('>desktop') {
+            display: none;
+        }
+
+        a {
+            display: block;
+        }
+    }
+
+    .hero-content {
+        @include media('<=desktop') {
+            padding: 88px 0 0 0;
+        }
+
+        @include media('<1024px') {
+            padding: 88px 0;
+        }
+
+        .logo {
+            width: 216px;
+            margin: 0 auto 72px;
+
+            a {
+                display: block;
+            }
+
+            .logo-img {
+                width: 216px;
+                margin-bottom: 34px;
+                
+            }
+
+            .logo-txt {
+                width: 182px;
+                margin: 0 auto;
+            }
+        }
+    }
+
+    .text-wrap {
+        padding: 0 50px;
+        @include media('<=phone') {
+            padding: 0 25px;
+        }
+    }
+
+    .hero-slider-space {
+        height: 110vh;
+
+        @include media('<=desktop') {
+            position: relative;
+        }
+
+        // Mobile devices in landscape orientation
+        @media only screen 
+        and (orientation: landscape)
+        and (max-height: 500px) {
+            height: 100vh;
+            position: relative;
+            display: block;
+            width: 100%;
+
+            > .hero-slider {
+                height: 100vh;
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                margin: 0;
+
+                > .slider {
+                    height: 100vh;
+                    margin: 0;
+
+                    .slide {
+                        height: 100vh;
+                    }
+                }
+            }
+        }
+
+        // Mobile portrait
+        @media only screen 
+        and (orientation: portrait)
+        and (max-width: 767px) {
+            height: 90vh;
+
+            .hero-slider {
+                height: 100%;
+                margin: 0;
+            }
+        }
+
+        // Tablet portrait
+        @media only screen 
+        and (orientation: portrait)
+        and (min-width: 768px)
+        and (max-width: 1024px) {
+            height: 50vh;
+
+            .hero-slider {
+                height: 100%;
+                margin: 0;
+            }
+        }
+
+        // Tablet landscape
+        @media only screen 
+        and (orientation: landscape)
+        and (min-width: 768px)
+        and (max-width: 1024px) {
+            height: 95vh;
+
+            .hero-slider {
+                height: 100%;
+                margin: 0;
+            }
+        }
+    }
+}
+
+.products {
+    padding-bottom: 200px;
+
+    @include media('<desktop') {
+        padding-bottom: 100px;
+    }
+
+    @include media('<1024px') {
+        padding-bottom: 118px;
+    }
+
+    &.style-1 {
+        padding: 39px 0 200px;
+
+        @include media('<desktop') {
+            padding: 45px 0 100px;
+        }
+
+        @include media('<1024px') {
+            padding: 45px 0 118px;
+        }
+
+        .row {
+            margin: 0 -40px;
+            padding-bottom: 67px;
+
+            @include media('<=widescreen') {
+                padding-bottom: 0;
+            }
+
+            @include media('<1024px') {
+                justify-content: space-around;
+                margin: 0 -32px;
+            }
+        }
+
+        .col {
+            width: 50%;
+            padding: 0 40px;
+            margin-bottom: 0;
+
+            @include media('<=widescreen') {
+                margin-bottom: 0;
+            }
+
+            + .col {
+
+                @include media('<1024px') {
+                    margin-top: 36px;
+                }
+            }
+
+            @include media('<1024px') {
+                padding: 0 32px;
+            }
+
+            &:nth-child(even) {
+
+                .product {
+
+                    @include media('>=sm-phone') {
+                        padding-top: 190px;
+                    }
+                }
+            }
+
+            &:nth-child(2) {
+
+                .product {
+
+                    @include media('>=sm-phone') {
+                        padding-top: 200px;
+                    }
+
+                    @include media('>=widescreen') {
+                        padding-top: 307px;
+                    }
+                }
+            }
+
+            .product-wrap{
+                display: flex;
+                justify-content: center;
+            }
+
+            &.justify-end {
+                .product-wrap{
+                    justify-content: flex-end;
+                }
+            }
+
+            &.justify-start {
+                .product-wrap {
+                    justify-content: flex-start;
+                }
+            }
+
+            &.md {
+
+                @include media('<widerscreen') {
+                    width: 55.99%;
+                }
+            }
+
+            &.sm {
+
+                @include media('<widerscreen') {
+                    width: 44.01%;
+                }
+            }
+        }
+    }
+
+    .row {
+        margin: 0 -30px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding-bottom: 256px;
+
+        @include media('<=widescreen') {
+            padding-bottom: 0;
+        }
+
+        @include media('<=tablet') {
+            margin: 0 -20px;
+        }
+    }
+
+    .col {
+        padding: 0 30px;
+        margin-bottom: -256px;
+        display: flex;
+
+        @include media('<=widescreen') {
+            margin-bottom: 0;
+        }
+
+        @include media('<=tablet') {
+            padding: 0 20px;
+        }
+
+        @include media('<sm-phone') {
+            display: block;
+            width: 100% !important;
+        }
+
+        + .col {
+
+            @include media('<1024px') {
+                margin-top: 84px;
+            }
+        }
+
+        &:nth-child(even) {
+
+            .product {
+                margin-top: 0;
+
+                @include media('>=sm-phone') {
+                    margin-top: 200px;
+                }
+
+                @include media('>=widescreen') {
+                    margin-top: 560px;
+                }
+            }
+        }
+
+        &:nth-child(2) {
+
+            .product {
+
+                @include media('>=sm-phone') {
+                    margin-top: 200px;
+                }
+
+                @include media('>=widescreen') {
+                    margin-top: 708px;
+                }
+            }
+        }
+
+        &.lg {
+
+            @include media('<widerscreen') {
+                width: 55.99%;
+            }
+
+            .product {
+                max-width: 660px;
+            }
+        }
+
+        &.md {
+
+            @include media('<widerscreen') {
+                width: 44.01%;
+            }
+
+            .product {
+                max-width: 500px;
+            }
+        }
+
+        &.sm {
+
+            @include media('<widerscreen') {
+                width: 30.72%;
+            }
+
+            .product {
+                max-width: 400px;
+            }
+        }
+    }
+
+    .product-wrap {
+        width: 100%;
+    }
+
+    .product {
+
+        @include media('<sm-phone') {
+            max-width: none !important;
+        }
+
+        a {
+            display: block;
+            color: $black;
+            text-decoration: none;
+        }
+
+        .img-wrap {
+            margin-bottom: 21px;
+
+            @include media('<sm-phone') {
+                height: auto;
+            }
+
+            img {
+                border-radius: 15px;
+                @include media('<sm-phone') {
+                    width: 100%;
+                    height: auto;
+                    object-fit: contain;
+                }
+            }
+        }
+
+        .btn-wrap {
+            text-align: center;
+
+            @include media('>=widerscreen') {
+                width: 500px;
+            }
+
+            @include media('<widerscreen') {
+                margin-top: 100px;
+            }
+            @include media('<1024px') {
+                margin-top: 0;
+            }
+
+            .u-link {
+                display: inline-block;
+                vertical-align: top;
+
+                &:hover {
+                    border-color: $black;
+                }
+            }
+        }
+
+        > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        p {
+            @include media('<=desktop') {
+                font-size: 17px;
+            }
+        }
+    }
+
+    .block-title {
+        font: 700 22px/1.4 $maison-neue-extended;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 14px;
+        letter-spacing: 2px;
+
+        @include media('<=desktop') {
+            font-size: 16px;
+        }
+
+        @include media('<=tablet') {
+             margin-bottom: 6px;
+         }
+    }
+}
+
+.pledge {
+    border-top: 2px solid $black;
+    padding: 152px 0 167px;
+    text-align: center;
+
+    @include media('<=widescreen') {
+        padding: 200px 0 167px;
+    }
+
+    @include media('<desktop') {
+        padding: 200px 0 100px;
+    }
+
+    @include media('<1024px') {
+        padding: 193px 0 130px;
+    }
+
+    > .container {
+        position: relative;
+    }
+
+    h2 {
+        margin-bottom: 46px;
+
+        @include media('<1024px') {
+            font-size: 38px;
+            margin-bottom: 34px;
+        }
+    }
+
+    .planet {
+        position: absolute;
+        top: -72px;
+        left: -92px;
+
+        @include media('<widerscreen') {
+            left: -60px;
+        }
+
+        @include media('<=widescreen') {
+            left: 20px;
+            top: -160px;
+        }
+
+        @include media('<1024px') {
+            width: 126px;
+            left: 29px;
+            top: -140px;
+        }
+    }
+
+    .text-wrap {
+        padding: 0 50px;
+        @include media('<=phone') {
+            padding: 0 25px;
+        }
+    }
+
+    .lead-p {
+        font-size: 34px;
+        margin-bottom: 64px;
+
+        @include media('<1024px') {
+            font-size: 28px;
+            margin-bottom: 45px;
+        }
+    }
+}
